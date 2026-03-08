@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>收银台 - 跨境支付</title>
+    <link rel="stylesheet" href="src/assets/style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>🔒 安全支付</h1>
+    </div>
+    
+    <div class="container">
+        <!-- 订单信息 -->
+        <div class="order-info">
+            <div class="title">订单金额</div>
+            <div class="amount"><span>¥</span> <span id="payAmount">199.00</span></div>
+            <div class="order-no">订单号：<span id="orderNo">202603081152001234</span></div>
+        </div>
+        
+        <!-- 支付方式 -->
+        <div class="payment-methods">
+            <div class="title">选择支付方式</div>
+            
+            <div class="payment-item selected" onclick="selectPayment(this, 'alipay')">
+                <div class="payment-icon icon-alipay">💳</div>
+                <div class="payment-info">
+                    <div class="payment-name">支付宝</div>
+                    <div class="payment-desc">推荐使用，支付成功率高</div>
+                </div>
+                <div class="radio"></div>
+            </div>
+            
+            <div class="payment-item" onclick="selectPayment(this, 'wechat')">
+                <div class="payment-icon icon-wechat">💬</div>
+                <div class="payment-info">
+                    <div class="payment-name">微信支付</div>
+                    <div class="payment-desc">扫码即可完成支付</div>
+                </div>
+                <div class="radio"></div>
+            </div>
+            
+            <div class="payment-item" onclick="selectPayment(this, 'unionpay')">
+                <div class="payment-icon icon-unionpay">🏦</div>
+                <div class="payment-info">
+                    <div class="payment-name">云闪付</div>
+                    <div class="payment-desc">银联官方支付工具</div>
+                </div>
+                <div class="radio"></div>
+            </div>
+            
+            <div class="payment-item" onclick="selectPayment(this, 'bank')">
+                <div class="payment-icon icon-bank">🏛️</div>
+                <div class="payment-info">
+                    <div class="payment-name">银行卡支付</div>
+                    <div class="payment-desc">支持各大银行借记卡/信用卡</div>
+                </div>
+                <div class="radio"></div>
+            </div>
+        </div>
+        
+        <!-- 支付按钮 -->
+        <button class="pay-button" onclick="processPayment()">立即支付 ¥<span id="btnAmount">199.00</span></button>
+        
+        <!-- 安全提示 -->
+        <div class="security-tips">
+            <span class="icon">🛡️</span>
+            <span>本支付由 SSL 加密保护，请放心使用</span>
+        </div>
+        
+        <div class="footer">
+            支付即表示同意《用户服务协议》和《隐私政策》
+        </div>
+    </div>
+    
+    <!-- 支付成功弹窗 -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <div class="modal-title">支付成功</div>
+            <div class="modal-desc">订单已支付完成</div>
+            <button class="modal-btn" onclick="closeModal()">完成</button>
+        </div>
+    </div>
+    
+    <!-- 二维码支付弹窗 -->
+    <div class="modal" id="qrModal">
+        <div class="modal-content qr-content">
+            <div class="modal-title">扫码支付</div>
+            <div class="qr-code">
+                <div id="qrcode"></div>
+            </div>
+            <div class="qr-desc">请使用 <span id="qrMethod">支付宝</span> 扫码支付</div>
+            <div class="qr-timer">支付时效：<span id="timer">15:00</span></div>
+            <button class="modal-btn secondary" onclick="closeQrModal()">取消</button>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="src/api/payment.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
